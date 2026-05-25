@@ -64,12 +64,6 @@ function PreJoinScreen({ onJoin }) {
     <div className="flex w-screen h-screen bg-[#f5f6fa] font-sans overflow-hidden">
       {/* Left: Camera preview */}
       <div className="flex-1 flex flex-col p-5">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="flex items-center gap-2 bg-blue-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
-            <GraduationCap size={13} /> MyPeegu
-          </div>
-          <span className="text-xs text-gray-400 bg-white border border-gray-100 px-3 py-1.5 rounded-lg">Counsellor Portal</span>
-        </div>
         <div className="flex-1 bg-[#1a1f2e] rounded-2xl flex items-center justify-center relative overflow-hidden shadow-lg">
           {/* Live camera preview */}
           <video

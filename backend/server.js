@@ -1,4 +1,5 @@
 require('dotenv').config();
+const mongoose = require("mongoose");
 const express = require('express');
 const cors = require('cors');
 const { AccessToken } = require('livekit-server-sdk');
@@ -11,6 +12,14 @@ const LIVEKIT_URL        = process.env.LIVEKIT_URL    || 'wss://mypeegu-ifmli1z4
 const LIVEKIT_API_KEY    = process.env.LIVEKIT_API_KEY    || 'APIwaN77VX3sFpE';
 const LIVEKIT_API_SECRET = process.env.LIVEKIT_API_SECRET || 'SGhKfoSjMXiQupkhBDhcdMAOmOvbyMCktkrW6AQ9qUS';
 const PORT               = process.env.PORT || 5050;
+// MongoDB Connection
+mongoose.connect(process.env.MONGO_URI)
+.then(() => {
+  console.log("✅ MongoDB Connected");
+})
+.catch((err) => {
+  console.log("❌ MongoDB Error:", err.message);
+});
 
 // In-memory stores
 const rooms = new Map();       // meetingId -> room data
